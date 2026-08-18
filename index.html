@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ascent — Streaks lie. Mastery doesn't.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo">Ascent<span>.</span></div>
+      <div class="nav-links">
+        <a href="#product" class="nav-link" data-target="product">Product</a>
+        <a href="#topics" class="nav-link" data-target="topics">Topics</a>
+      </div>
+      <a href="#" class="nav-cta start-track-btn">Start tracking</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">For people who actually grind</div>
+        <h1>Streaks lie.<br><em>Mastery</em> doesn't.</h1>
+        <p class="hero-sub">Ascent turns your practice history into a real picture of where you're strong, where you're guessing, and what to fix next.</p>
+        <div class="cta-row">
+          <button class="btn-primary start-track-btn" id="start">Start tracking your growth</button>
+          <a href="#product" class="btn-ghost nav-link" data-target="product">See how it works</a>
+        </div>
+      </div>
+
+      <div class="widget" id="widgetCard">
+        <div class="widget-toggle">
+          <div class="toggle-btn active">Practice</div>
+          <div class="toggle-btn">Review</div>
+        </div>
+        <div class="widget-body">
+          <div class="widget-panel" id="practicePanel">
+            <div class="field">
+              <div class="field-label">Topic</div>
+              <div class="field-row">
+                <span class="field-val">Graphs</span>
+                <span class="chip">🔷 Medium</span>
+              </div>
+            </div>
+            <div class="swap-icon">↓</div>
+            <div class="field">
+              <div class="field-label">Current mastery</div>
+              <div class="field-row">
+                <span class="field-val" id="masteryVal">0%</span>
+                <span class="chip">Trending up</span>
+              </div>
+              <div class="mini-chart" id="miniChart"></div>
+            </div>
+            <div class="widget-cta start-track-btn">Practice this topic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="showcase">
+    <div class="wrap">
+      <div class="showcase-top reveal">
+        <div>
+          <h3>Your practice, structured</h3>
+          <p>Every problem you solve gets scored and filed under its real topic, so the picture builds itself as you grind.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-head">Practice</div>
+          <div class="phone-search">🔍 Search topics</div>
+          <div class="phone-row-label"><span>Popular</span><span>VIEW ALL</span></div>
+          <div class="phone-chips">
+            <div class="phone-chip"><div class="ic" style="background:var(--mint)"></div><div class="sym">DP</div><div class="pct">▲ 4%</div></div>
+            <div class="phone-chip"><div class="ic" style="background:var(--lav)"></div><div class="sym">Graph</div><div class="pct">▲ 1%</div></div>
+            <div class="phone-chip"><div class="ic" style="background:var(--accent-soft)"></div><div class="sym">Tree</div><div class="pct">▲ 3%</div></div>
+          </div>
+          <div class="phone-row-label"><span>Topics — 14</span><span>MASTERY ↓</span></div>
+          <div class="phone-list-item"><div><div class="topic">Arrays</div><div class="sub">42 solved</div></div><div style="text-align:right"><div class="val">82%</div><div class="delta up">▲ 2.8%</div></div></div>
+          <div class="phone-list-item"><div><div class="topic">Trees</div><div class="sub">31 solved</div></div><div style="text-align:right"><div class="val">74%</div><div class="delta up">▲ 1.6%</div></div></div>
+          <div class="phone-list-item"><div><div class="topic">Graphs</div><div class="sub">9 solved</div></div><div style="text-align:right"><div class="val">38%</div><div class="delta down">▼ 2.1%</div></div></div>
+        </div>
+      </div>
+
+      <div class="showcase-bottom">
+        <div class="showcase-card left reveal">
+          <div class="sc-stat">68<small>%</small></div>
+          <div style="color:var(--dim);font-size:13px;margin-top:4px;">Overall mastery</div>
+          <div class="sc-delta">▲ 12% this month</div>
+          <div class="mini-chart" id="miniChart2" style="margin-top:20px;"></div>
+        </div>
+        <div class="showcase-card right reveal">
+          <h3>Topic overview</h3>
+          <p>Track mastery, solve count, and trend for every topic you've touched.</p>
+          <div class="sc-list-item"><span>Arrays</span><span style="font-weight:600;">82%</span></div>
+          <div class="sc-list-item"><span>Trees</span><span style="font-weight:600;">74%</span></div>
+          <div class="sc-list-item"><span>Graphs</span><span style="font-weight:600;">38%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="display:inline-flex;">Simplify practice with real signal</div>
+        <h2>Topic-by-topic tracking</h2>
+        <p>Not every problem is worth the same. Ascent weighs difficulty, time taken, and hints used, per topic.</p>
+      </div>
+      <div class="topic-row">
+        <div class="topic-chip reveal" style="--d:0ms"><div class="topic-icon mint">🌳</div><div class="name">Trees</div><div class="status">Solid</div></div>
+        <div class="topic-chip reveal" style="--d:90ms"><div class="topic-icon lav">🔷</div><div class="name">Graphs</div><div class="status">Shaky</div></div>
+        <div class="topic-chip reveal" style="--d:180ms"><div class="topic-icon amber">📊</div><div class="name">DP</div><div class="status">Untouched</div></div>
+        <div class="topic-chip reveal" style="--d:270ms"><div class="topic-icon mint">🔢</div><div class="name">Arrays</div><div class="status">Solid</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="product">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Built for the grind, not the graph</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal" style="--d:0ms">
+          <h3>Mastery, per topic</h3>
+          <p>Every submission is scored against difficulty, time taken, and whether you needed the editorial. Arrays and Dynamic Programming are not the same skill.</p>
+        </div>
+        <div class="feature-card reveal" style="--d:120ms">
+          <h3>Weak-spot alerts</h3>
+          <p>Ascent flags decay, not just gaps. Solved graphs once in March? That's not mastery anymore, and now you'll know it.</p>
+        </div>
+      </div>
+
+      <div class="pie-grid">
+        <div class="pie-card reveal" style="--d:0ms">
+          <div class="pizza-wrap">
+            <div class="pizza-base"></div>
+            <div class="pizza-mask" data-pct="82"></div>
+            <div class="pizza-pct">82%</div>
+          </div>
+          <div class="pname">Arrays 🍕</div>
+          <div class="pstate">Solid</div>
+        </div>
+        <div class="pie-card reveal" style="--d:90ms">
+          <div class="pizza-wrap">
+            <div class="donut-base"></div>
+            <div class="pizza-mask" data-pct="74"></div>
+            <div class="pizza-pct">74%</div>
+          </div>
+          <div class="pname">Trees 🍩</div>
+          <div class="pstate">Solid</div>
+        </div>
+        <div class="pie-card reveal" style="--d:180ms">
+          <div class="pizza-wrap">
+            <div class="fruitpie-base"></div>
+            <div class="pizza-mask" data-pct="38"></div>
+            <div class="pizza-pct">38%</div>
+          </div>
+          <div class="pname">Graphs 🥧</div>
+          <div class="pstate">Shaky</div>
+        </div>
+        <div class="pie-card reveal" style="--d:270ms">
+          <div class="pizza-wrap">
+            <div class="cake-base"></div>
+            <div class="pizza-mask" data-pct="9"></div>
+            <div class="pizza-pct">9%</div>
+          </div>
+          <div class="pname">DP 🍰</div>
+          <div class="pstate">Untouched</div>
+        </div>
+      </div>
+
+      <div class="weak-card reveal">
+        <div class="weak-dish">🍜</div>
+        <div>
+          <h4>Graphs is going cold</h4>
+          <p>You haven't touched this topic in 12 days. Mastery doesn't hold at room temperature, it fades quietly until a hard problem exposes it.</p>
+          <span class="flag">⏰ Suggested: revisit this week</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="river">
+      <svg viewBox="0 0 1400 220" preserveAspectRatio="none">
+        <path class="river-wave" d="M0,120 C150,160 350,80 500,120 C650,160 850,80 1000,120 C1150,160 1350,80 1500,120 L1500,220 L0,220 Z
+                                     M1400,120 C1550,160 1750,80 1900,120 C2050,160 2250,80 2400,120 C2550,160 2750,80 2900,120 L2900,220 L1400,220 Z"
+              fill="#DCEDE3" opacity="0.9"></path>
+
+        <g class="boat-drift" transform="translate(0,0)">
+          <g class="boat-bob" transform="translate(0,96)">
+            <path d="M-14,6 L14,6 L9,14 L-9,14 Z" fill="#F7F6F3" stroke="#B8B2A6" stroke-width="1"></path>
+            <path d="M0,6 L0,-12 L11,6 Z" fill="#D9772E" opacity="0.85"></path>
+            <rect x="-1.5" y="-12" width="3" height="18" fill="#8a8578"></rect>
+          </g>
+        </g>
+        <g class="boat-drift d2" transform="translate(0,0)">
+          <g class="boat-bob b2" transform="translate(0,132) scale(0.75)">
+            <path d="M-14,6 L14,6 L9,14 L-9,14 Z" fill="#F7F6F3" stroke="#B8B2A6" stroke-width="1"></path>
+            <path d="M0,6 L0,-12 L11,6 Z" fill="#5B54A8" opacity="0.8"></path>
+            <rect x="-1.5" y="-12" width="3" height="18" fill="#8a8578"></rect>
+          </g>
+        </g>
+        <g class="boat-drift d3" transform="translate(0,0)">
+          <g class="boat-bob b3" transform="translate(0,150) scale(0.6)">
+            <path d="M-14,6 L14,6 L9,14 L-9,14 Z" fill="#F7F6F3" stroke="#B8B2A6" stroke-width="1"></path>
+            <path d="M0,6 L0,-12 L11,6 Z" fill="#2F6B4C" opacity="0.8"></path>
+            <rect x="-1.5" y="-12" width="3" height="18" fill="#8a8578"></rect>
+          </g>
+        </g>
+
+        <path class="river-wave slow" d="M0,150 C200,180 400,120 600,150 C800,180 1000,120 1200,150 C1400,180 1500,140 1500,150 L1500,220 L0,220 Z
+                                          M1400,150 C1600,180 1800,120 2000,150 C2200,180 2400,120 2600,150 C2800,180 2900,140 2900,150 L2900,220 L1400,220 Z"
+              fill="#C5E4D2" opacity="0.7"></path>
+
+        <g class="shell" id="shellEgg" tabindex="0" role="button" aria-label="A shell in the water" transform="translate(220,178)">
+          <path d="M0,10 C-9,6 -9,-6 0,-9 C9,-6 9,6 0,10 Z" fill="#F0D9C4" stroke="#C9A481" stroke-width="1"></path>
+          <path d="M0,-9 L0,10 M-5,-5 L-3,9 M5,-5 L3,9" stroke="#C9A481" stroke-width="0.8" fill="none"></path>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <h2>Stop grinding blind.</h2>
+      <p>Connect your practice history and see your real topic map in under a minute.</p>
+      <button class="btn-primary start-track-btn">Start tracking your growth</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>Ascent — built for the grind, not the graph.</div>
+      <div>Made for the Acdyon frontend challenge</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-close" id="modalClose">✕</div>
+
+      <div id="modalForm">
+        <h3>Connect your LeetCode</h3>
+        <p>We use your public submission history to build your topic mastery map. No password needed.</p>
+        <div class="modal-field">
+          <label>LeetCode username</label>
+          <input type="text" id="lcUsername" placeholder="e.g. avinash_codes">
+        </div>
+        <div class="modal-field">
+          <label>Email (for your weekly mastery digest)</label>
+          <input type="email" id="lcEmail" placeholder="you@example.com">
+        </div>
+        <div class="modal-actions">
+          <div class="modal-cancel" id="modalCancel">Cancel</div>
+          <button class="modal-submit" id="modalSubmit">Connect account</button>
+        </div>
+      </div>
+
+      <div class="modal-success" id="modalSuccess">
+        <div class="check">✓</div>
+        <h3 style="text-align:center;">You're connected</h3>
+        <p style="text-align:center;">We're pulling your submission history now. Your mastery map will be ready shortly.</p>
+        <div class="modal-actions">
+          <button class="modal-submit" style="flex:1;" id="modalDone">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="egg-note" id="eggNote">
+    <span class="egg-close" id="eggClose">✕</span>
+    You found the easter egg 🐚
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
